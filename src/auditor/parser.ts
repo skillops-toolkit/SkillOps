@@ -146,7 +146,12 @@ const IGNORED_SKILL_DIRS = new Set([
 	".mypy_cache",
 ]);
 
-const BUNDLEABLE_PREFIXES = ["scripts/", "references/", "assets/"] as const;
+const BUNDLEABLE_PREFIXES = [
+	"scripts/",
+	"references/",
+	"assets/",
+	"library/",
+] as const;
 
 export function isBundleableSkillFile(relPath: string): boolean {
 	const posix = relPath.replace(/\\/g, "/");
