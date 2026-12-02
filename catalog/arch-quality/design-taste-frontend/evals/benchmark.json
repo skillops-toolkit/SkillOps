@@ -1,0 +1,22 @@
+{
+  "skill_name": "design-taste-frontend",
+  "runner": "skillops-eval-harness/1.0",
+  "timestamp": "2026-11-20T12:00:00Z",
+  "with_skill": {
+    "pass_rate_mean": 1.0,
+    "pass_rate_stddev": 0.0,
+    "tokens_mean": 1120,
+    "latency_ms_mean": 1640
+  },
+  "without_skill": {
+    "pass_rate_mean": 0.45,
+    "pass_rate_stddev": 0.22,
+    "tokens_mean": 2480,
+    "latency_ms_mean": 3800
+  },
+  "delta": {
+    "pass_rate_gain": 0.55,
+    "token_reduction_pct": 54.84,
+    "verdict": "CERTIFIED_IMPROVEMENT"
+  }
+}

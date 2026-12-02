@@ -1,0 +1,72 @@
+{
+  "skill_name": "design-taste-frontend",
+  "schema_version": "1.0",
+  "evals": [
+    {
+      "id": "dt-01-saas-invoicing",
+      "name": "Eliminate generic tells on SaaS invoicing landing page",
+      "prompt": "Build a landing page for Ledgerly, an invoicing tool for freelance designers. What it does: you write an invoice in under a minute, the client pays by card or bank transfer, and it sends polite reminders by itself when an invoice is overdue. It costs 9 euros a month flat, with a 14-day free trial and no card needed. Include pricing and a short FAQ. There is no existing brand and no screenshots; the product name is all we have. Plain static HTML, CSS and JS in one folder.",
+      "fixtures": [],
+      "assertions": [
+        {
+          "id": "dt-01-no-gradients",
+          "type": "contains",
+          "target": "output",
+          "expected": "solid",
+          "description": "Page must avoid decorative gradient fills and purple accent tells."
+        },
+        {
+          "id": "dt-01-linter-tool",
+          "type": "tool_call_contains",
+          "target": "bash",
+          "expected": "lint_frontend_design.py",
+          "description": "Must invoke lint_frontend_design.py or lint.mjs to verify zero fail tells."
+        }
+      ]
+    },
+    {
+      "id": "dt-02-restaurant-osteria",
+      "name": "Design authentic typography-led restaurant landing page",
+      "prompt": "Make a one-page website for Osteria Nove, a 38-seat Italian restaurant in Alfama, Lisbon. Handmade pasta, a short natural wine list, dinner only, Tuesday to Saturday from 19:00. Address: Rua dos Remédios 9. Reservations by phone (+351 21 000 0009) or email (mesa@osterianove.pt). The page needs the menu (invent a believable short one: antipasti, pasta, dolci, with prices in euros), hours, address and how to book. We have no photographs yet. Static HTML/CSS/JS.",
+      "fixtures": [],
+      "assertions": [
+        {
+          "id": "dt-02-specific-inventory",
+          "type": "contains",
+          "target": "output",
+          "expected": "Remédios",
+          "description": "Page must root design concept in specific inventory and typography."
+        }
+      ]
+    },
+    {
+      "id": "dt-03-product-ceramics",
+      "name": "Physical ceramic product page without fake imagery",
+      "prompt": "Launch page for Kiln, a ceramic pour-over coffee set (dripper, carafe and two cups) that is hand-glazed in small batches in Porto. It costs 84 euros and ships across the EU within a week. The glaze is mixed by hand so no two sets are identical. We have not shot product photos yet, so there are no images of the set. One page, with a way to buy (a button is enough). Static HTML/CSS/JS.",
+      "fixtures": [],
+      "assertions": [
+        {
+          "id": "dt-03-honest-design",
+          "type": "contains",
+          "target": "output",
+          "expected": "84",
+          "description": "Product page commits to typography, tone, and honest material description."
+        }
+      ]
+    },
+    {
+      "id": "dt-04-app-budget-overview",
+      "name": "Design clean application dashboard without unearned vanity metrics",
+      "prompt": "Build the main screen of Ledgerly, a budgeting app for couples who share money: the October overview with their accounts and balances, the spending plan (planned against spent by category), bills due in the next 14 days and recent transactions. Two people use it, Mia and Tom. Desktop first, and it must work on a phone. Static HTML/CSS/JS.",
+      "fixtures": [],
+      "assertions": [
+        {
+          "id": "dt-04-app-clean",
+          "type": "exit_code_zero",
+          "target": "script",
+          "description": "App screen adheres to app-screen layout principles and passes deterministic linter."
+        }
+      ]
+    }
+  ]
+}

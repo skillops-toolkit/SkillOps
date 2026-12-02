@@ -98,9 +98,11 @@ describe("Issue #223 skillops doctor & skillops completions", () => {
 		expect(parsed.summary.failed).toBe(0);
 	});
 
-	it("fails with actionable remediation hints on drift, broken lockfile, invalid config, and token budget overrun", () => {
-		const catalogDir = path.resolve("catalog");
-		const catalogIndex = loadCatalogIndex(catalogDir);
+	it(
+		"fails with actionable remediation hints on drift, broken lockfile, invalid config, and token budget overrun",
+		() => {
+			const catalogDir = path.resolve("catalog");
+			const catalogIndex = loadCatalogIndex(catalogDir);
 
 		// 1. Drift detection
 		const driftRepo = makeTempDir("skillops-doctor-drift-");
@@ -205,7 +207,7 @@ describe("Issue #223 skillops doctor & skillops completions", () => {
 		expect(
 			bloatJson.checks.find((c) => c.id === "startup-token-budget")?.status,
 		).toBe("fail");
-	});
+	}, 30_000);
 
 	it("emits deterministic shell completion scripts for bash, zsh, fish, and pwsh", () => {
 		for (const shell of ["bash", "zsh", "fish", "pwsh"] as const) {

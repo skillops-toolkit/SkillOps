@@ -58,9 +58,9 @@ function runScript(scriptRelPath: string, args: readonly string[]) {
 }
 
 describe("Issue #235 Built-in Catalog Expansion (12 Hybrid Executable Skills)", () => {
-	it("expands built-in catalog to 12 balanced skills (3 per track) with zero security findings", () => {
+	it("expands built-in catalog to 13 balanced skills (4 in arch-quality) with zero security findings", () => {
 		const skillDirs = discoverSkillDirectories(CATALOG_ROOT);
-		expect(skillDirs.length).toBe(12);
+		expect(skillDirs.length).toBe(13);
 
 		const trackCounts = new Map<string, number>();
 		for (const dir of skillDirs) {
@@ -73,13 +73,13 @@ describe("Issue #235 Built-in Catalog Expansion (12 Hybrid Executable Skills)", 
 		}
 		expect(Object.fromEntries(trackCounts)).toEqual({
 			"ai-engineering": 3,
-			"arch-quality": 3,
+			"arch-quality": 4,
 			"python-backend": 3,
 			"token-economy": 3,
 		});
 
 		const index = loadCatalogIndex(CATALOG_ROOT);
-		expect(index.skills.size).toBe(12);
+		expect(index.skills.size).toBe(13);
 
 		const secReport = auditCatalogSecurity(CATALOG_ROOT);
 		expect(secReport.findings).toEqual([]);
@@ -92,6 +92,19 @@ describe("Issue #235 Built-in Catalog Expansion (12 Hybrid Executable Skills)", 
 			badFiles: Record<string, string>;
 			cleanFiles: Record<string, string>;
 		}> = [
+			{
+				script:
+					"arch-quality/design-taste-frontend/scripts/lint_frontend_design.py",
+				expectedRule: "banned-gradient-fill",
+				badFiles: {
+					"Hero.tsx":
+						'export const Hero = () => <div className="bg-gradient-to-r from-blue-500 to-purple-500">Hello</div>;\n',
+				},
+				cleanFiles: {
+					"Hero.tsx":
+						'export const Hero = () => <div className="bg-neutral-900 text-white">Hello</div>;\n',
+				},
+			},
 			{
 				script: "ai-engineering/prompt-injection-guard/scripts/audit_prompt_boundaries.py",
 				expectedRule: "untrusted-input-in-system-prompt",

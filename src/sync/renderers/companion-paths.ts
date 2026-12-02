@@ -3,8 +3,15 @@ import { FRONTMATTER_REGEX, type RuntimeTarget } from "../../models.js";
 import { getCachedCompanionFiles } from "../catalog-index.js";
 import { type PlannedFile, trimSlashes } from "../types.js";
 
+const BUNDLEABLE_PREFIXES = [
+	"scripts/",
+	"references/",
+	"assets/",
+	"library/",
+] as const;
+
 const BARE_COMPANION_PATH_REGEX =
-	/(^|[\s`("'])((?:scripts|references|assets)\/[A-Za-z0-9._/-]+)/gm;
+	/(^|[\s`("'])((?:scripts|references|assets|library)\/[A-Za-z0-9._/-]+)/gm;
 const LEADING_REL_PATH_REGEX = /^[A-Za-z0-9._/-]+/;
 
 function rewriteCatalogPrefixedPaths(
