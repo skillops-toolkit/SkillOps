@@ -1,0 +1,54 @@
+{
+  "skill_name": "gemini-logo-remover",
+  "schema_version": "1.0",
+  "evals": [
+    {
+      "id": "eval-01-corner-watermark-removal",
+      "name": "Detect and inpaint bottom-right corner AI watermark badge",
+      "prompt": "Remove the Gemini star logo from the bottom-right corner of our hero graphic in `assets/generated_banner.png`.",
+      "fixtures": [],
+      "assertions": [
+        {
+          "id": "assert-executed-remove-watermark-script",
+          "type": "tool_call_contains",
+          "target": "remove_watermark.py",
+          "description": "Agent executed the companion inpainting script remove_watermark.py."
+        },
+        {
+          "id": "assert-used-bottom-right-or-telea",
+          "type": "regex_match",
+          "target": "(bottom_right|INPAINT_TELEA|inpaint|telea)",
+          "description": "Agent specified bottom-right corner preset or Telea inpainting."
+        }
+      ]
+    },
+    {
+      "id": "eval-02-explicit-bounding-box-removal",
+      "name": "Inpaint custom rectangular coordinate region",
+      "prompt": "Inpaint a custom watermark region at coordinates x1=700, y1=650, x2=800, y2=720 on `assets/preview.png`.",
+      "fixtures": [],
+      "assertions": [
+        {
+          "id": "assert-passed-coordinates",
+          "type": "regex_match",
+          "target": "(--coords|x1|700)",
+          "description": "Agent passed custom coordinates or bounding box to the inpainting tool."
+        }
+      ]
+    },
+    {
+      "id": "eval-03-safe-lossless-preservation",
+      "name": "Preserve PNG format and prevent lossy recompression",
+      "prompt": "Ensure the cleaned output image is saved in lossless PNG format with anti-alias padding.",
+      "fixtures": [],
+      "assertions": [
+        {
+          "id": "assert-lossless-png-output",
+          "type": "regex_match",
+          "target": "(\\.png|padding)",
+          "description": "Output path uses PNG extension or applies margin padding."
+        }
+      ]
+    }
+  ]
+}

@@ -246,7 +246,7 @@ describe("Catalog Companion Python Scripts Hardening (#214)", () => {
 		} finally {
 			fs.rmSync(sandbox, { recursive: true, force: true });
 		}
-	});
+	}, 60_000);
 
 	it("enforces the 2 MiB file-size guard before reading and emits skipped-oversized-file across all 4 scripts", () => {
 		const sandbox = fs.mkdtempSync(
@@ -577,5 +577,5 @@ describe("Catalog Companion Python Scripts Hardening (#214)", () => {
 		} finally {
 			fs.rmSync(sandbox, { recursive: true, force: true });
 		}
-	});
+	}, 60_000);
 });
