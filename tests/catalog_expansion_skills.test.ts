@@ -58,9 +58,9 @@ function runScript(scriptRelPath: string, args: readonly string[]) {
 }
 
 describe("Issue #235 Built-in Catalog Expansion (12 Hybrid Executable Skills)", () => {
-	it("expands built-in catalog to 14 balanced skills (4 in ai-engineering, 4 in arch-quality) with zero security findings", () => {
+	it("expands built-in catalog to 15 balanced skills (5 in ai-engineering, 4 in arch-quality) with zero security findings", () => {
 		const skillDirs = discoverSkillDirectories(CATALOG_ROOT);
-		expect(skillDirs.length).toBe(14);
+		expect(skillDirs.length).toBe(15);
 
 		const trackCounts = new Map<string, number>();
 		for (const dir of skillDirs) {
@@ -72,14 +72,14 @@ describe("Issue #235 Built-in Catalog Expansion (12 Hybrid Executable Skills)", 
 			trackCounts.set(track, (trackCounts.get(track) ?? 0) + 1);
 		}
 		expect(Object.fromEntries(trackCounts)).toEqual({
-			"ai-engineering": 4,
+			"ai-engineering": 5,
 			"arch-quality": 4,
 			"python-backend": 3,
 			"token-economy": 3,
 		});
 
 		const index = loadCatalogIndex(CATALOG_ROOT);
-		expect(index.skills.size).toBe(14);
+		expect(index.skills.size).toBe(15);
 
 		const secReport = auditCatalogSecurity(CATALOG_ROOT);
 		expect(secReport.findings).toEqual([]);
@@ -92,6 +92,19 @@ describe("Issue #235 Built-in Catalog Expansion (12 Hybrid Executable Skills)", 
 			badFiles: Record<string, string>;
 			cleanFiles: Record<string, string>;
 		}> = [
+			{
+				script:
+					"ai-engineering/postgres-semantic-search/scripts/audit_postgres_search.py",
+				expectedRule: "uncast-vector-array",
+				badFiles: {
+					"search.ts":
+						'await db.execute(sql`SELECT * FROM match_documents(${embedding})`);\n',
+				},
+				cleanFiles: {
+					"search.ts":
+						'await db.execute(sql`SELECT * FROM match_documents(${JSON.stringify(embedding)}::vector)`);\n',
+				},
+			},
 			{
 				script:
 					"arch-quality/design-taste-frontend/scripts/lint_frontend_design.py",
