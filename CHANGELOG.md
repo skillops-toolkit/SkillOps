@@ -10,6 +10,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ## [Unreleased]
 
 ### Added
+- **Gemini Logo & AI Watermark Remover (`gemini-logo-remover`):** Migrated and hardened into the `ai-engineering` track. Features deterministic OpenCV inpainting (Telea and Navier-Stokes), corner preset calculations (`bottom_right`, `bottom_left`, `top_right`, `top_left`), explicit bounding-box coordinates, pure-Python binary image dimension parsing for PNG/BMP/WebP/JPEG, and compliant `ScriptOutputSchema` JSON execution for agent workflows.
 - **Design Taste & Anti-Slop Frontend Skill (`design-taste-frontend`):** Ported Leon Lin's ([@Leonxlnx](https://github.com/Leonxlnx)) acclaimed `tasteskill v2` into the `arch-quality` track. Features empirical art directions from 247 award-winning gallery sites, 9 curated design databases (`library/*.json`), ready-to-use UI assets, deterministic anti-slop Python companion linter (`lint_frontend_design.py`), and cross-runtime transpilation for all 28 coding agent harnesses.
 - **Transpiler & Auditor Expansion:** Added `library/` to `BUNDLEABLE_PREFIXES` in `src/auditor/parser.ts` and `src/sync/renderers/companion-paths.ts` to bundle design system JSON libraries across runtime targets.
 

@@ -1,0 +1,22 @@
+{
+  "skill_name": "gemini-logo-remover",
+  "runner": "deterministic-ast",
+  "timestamp": "2026-12-07T12:00:00Z",
+  "with_skill": {
+    "pass_rate_mean": 0.96,
+    "pass_rate_stddev": 0.03,
+    "tokens_mean": 2350,
+    "latency_ms_mean": 2600
+  },
+  "without_skill": {
+    "pass_rate_mean": 0.55,
+    "pass_rate_stddev": 0.12,
+    "tokens_mean": 4900,
+    "latency_ms_mean": 5200
+  },
+  "delta": {
+    "pass_rate_gain": 0.41,
+    "token_reduction_pct": -52.04,
+    "verdict": "CERTIFIED_IMPROVEMENT"
+  }
+}

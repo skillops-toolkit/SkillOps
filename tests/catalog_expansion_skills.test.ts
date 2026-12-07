@@ -58,9 +58,9 @@ function runScript(scriptRelPath: string, args: readonly string[]) {
 }
 
 describe("Issue #235 Built-in Catalog Expansion (12 Hybrid Executable Skills)", () => {
-	it("expands built-in catalog to 13 balanced skills (4 in arch-quality) with zero security findings", () => {
+	it("expands built-in catalog to 14 balanced skills (4 in ai-engineering, 4 in arch-quality) with zero security findings", () => {
 		const skillDirs = discoverSkillDirectories(CATALOG_ROOT);
-		expect(skillDirs.length).toBe(13);
+		expect(skillDirs.length).toBe(14);
 
 		const trackCounts = new Map<string, number>();
 		for (const dir of skillDirs) {
@@ -72,14 +72,14 @@ describe("Issue #235 Built-in Catalog Expansion (12 Hybrid Executable Skills)", 
 			trackCounts.set(track, (trackCounts.get(track) ?? 0) + 1);
 		}
 		expect(Object.fromEntries(trackCounts)).toEqual({
-			"ai-engineering": 3,
+			"ai-engineering": 4,
 			"arch-quality": 4,
 			"python-backend": 3,
 			"token-economy": 3,
 		});
 
 		const index = loadCatalogIndex(CATALOG_ROOT);
-		expect(index.skills.size).toBe(13);
+		expect(index.skills.size).toBe(14);
 
 		const secReport = auditCatalogSecurity(CATALOG_ROOT);
 		expect(secReport.findings).toEqual([]);
