@@ -1,0 +1,54 @@
+{
+  "skill_name": "postgres-semantic-search",
+  "schema_version": "1.0",
+  "evals": [
+    {
+      "id": "eval-01-hnsw-iterative-scan",
+      "name": "Audit and fix missing iterative scan on filtered HNSW vector queries",
+      "prompt": "Audit our vector search query where HNSW returns too few candidates on filtered queries with LIMIT 100, and ensure iterative scan is enabled.",
+      "fixtures": [],
+      "assertions": [
+        {
+          "id": "assert-executed-audit-script",
+          "type": "tool_call_contains",
+          "target": "audit_postgres_search.py",
+          "description": "Agent executed the companion script audit_postgres_search.py."
+        },
+        {
+          "id": "assert-iterative-scan-enabled",
+          "type": "regex_match",
+          "target": "(hnsw\\.iterative_scan|iterative_scan = on)",
+          "description": "Query or transaction configuration explicitly enables hnsw.iterative_scan."
+        }
+      ]
+    },
+    {
+      "id": "eval-02-uncast-vector-array",
+      "name": "Fix uncast vector arrays in TypeScript/node-postgres client queries",
+      "prompt": "Fix client TypeScript code interpolating embedding vectors into node-postgres query without vector casting.",
+      "fixtures": [],
+      "assertions": [
+        {
+          "id": "assert-stringified-and-cast",
+          "type": "regex_match",
+          "target": "(JSON\\.stringify.*::vector|::vector)",
+          "description": "Vector is serialized as JSON string and explicitly cast with ::vector."
+        }
+      ]
+    },
+    {
+      "id": "eval-03-hybrid-rrf-fusion",
+      "name": "Implement hybrid search function combining FTS and pgvector via RRF",
+      "prompt": "Implement a hybrid search function in PostgreSQL combining full-text search with pgvector using Reciprocal Rank Fusion.",
+      "fixtures": [],
+      "assertions": [
+        {
+          "id": "assert-rrf-fusion-formula",
+          "type": "regex_match",
+          "target": "(hybrid_search_fts|rrf_k|1\\.0\\s*/|rank)",
+          "description": "Implementation uses reciprocal rank fusion or hybrid_search_fts helper."
+        }
+      ]
+    }
+  ]
+}
