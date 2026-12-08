@@ -58,9 +58,9 @@ function runScript(scriptRelPath: string, args: readonly string[]) {
 }
 
 describe("Issue #235 Built-in Catalog Expansion (12 Hybrid Executable Skills)", () => {
-	it("expands built-in catalog to 15 balanced skills (5 in ai-engineering, 4 in arch-quality) with zero security findings", () => {
+	it("expands built-in catalog to 16 balanced skills (5 in ai-engineering, 5 in arch-quality) with zero security findings", () => {
 		const skillDirs = discoverSkillDirectories(CATALOG_ROOT);
-		expect(skillDirs.length).toBe(15);
+		expect(skillDirs.length).toBe(16);
 
 		const trackCounts = new Map<string, number>();
 		for (const dir of skillDirs) {
@@ -73,13 +73,13 @@ describe("Issue #235 Built-in Catalog Expansion (12 Hybrid Executable Skills)", 
 		}
 		expect(Object.fromEntries(trackCounts)).toEqual({
 			"ai-engineering": 5,
-			"arch-quality": 4,
+			"arch-quality": 5,
 			"python-backend": 3,
 			"token-economy": 3,
 		});
 
 		const index = loadCatalogIndex(CATALOG_ROOT);
-		expect(index.skills.size).toBe(15);
+		expect(index.skills.size).toBe(16);
 
 		const secReport = auditCatalogSecurity(CATALOG_ROOT);
 		expect(secReport.findings).toEqual([]);
@@ -92,6 +92,19 @@ describe("Issue #235 Built-in Catalog Expansion (12 Hybrid Executable Skills)", 
 			badFiles: Record<string, string>;
 			cleanFiles: Record<string, string>;
 		}> = [
+			{
+				script:
+					"arch-quality/web-quality-audit/scripts/audit_web_quality.py",
+				expectedRule: "missing-html5-doctype",
+				badFiles: {
+					"index.html":
+						'<html><head><title>Test</title><meta name="viewport" content="width=device-width, initial-scale=1"></head><body lang="en"><h1>Hello</h1></body></html>\n',
+				},
+				cleanFiles: {
+					"index.html":
+						'<!DOCTYPE html>\n<html lang="en"><head><title>Test</title><meta name="viewport" content="width=device-width, initial-scale=1"></head><body><h1>Hello</h1></body></html>\n',
+				},
+			},
 			{
 				script:
 					"ai-engineering/postgres-semantic-search/scripts/audit_postgres_search.py",

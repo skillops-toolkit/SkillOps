@@ -1,0 +1,54 @@
+{
+  "skill_name": "web-quality-audit",
+  "schema_version": "1.0",
+  "evals": [
+    {
+      "id": "eval-01-audit-html-doctype-viewport",
+      "name": "Audit and fix missing HTML5 doctype and mobile viewport meta tags",
+      "prompt": "Audit our landing page index.html for missing HTML5 doctype and mobile viewport meta tags.",
+      "fixtures": [],
+      "assertions": [
+        {
+          "id": "assert-executed-audit-script",
+          "type": "tool_call_contains",
+          "target": "audit_web_quality.py",
+          "description": "Agent executed the companion script audit_web_quality.py."
+        },
+        {
+          "id": "assert-fixed-doctype-and-viewport",
+          "type": "regex_match",
+          "target": "(<!DOCTYPE html|name=\"viewport\")",
+          "description": "HTML document contains standard <!DOCTYPE html> and viewport meta tag."
+        }
+      ]
+    },
+    {
+      "id": "eval-02-a11y-img-alt-audit",
+      "name": "Find and fix images missing alt attributes in markup",
+      "prompt": "Find all images missing alt attributes in our JSX/HTML components and add accessible alt descriptions.",
+      "fixtures": [],
+      "assertions": [
+        {
+          "id": "assert-alt-attribute-enforced",
+          "type": "regex_match",
+          "target": "\\balt=",
+          "description": "Image tags include accessible alt attribute."
+        }
+      ]
+    },
+    {
+      "id": "eval-03-insecure-mixed-content",
+      "name": "Identify and replace insecure HTTP links with HTTPS",
+      "prompt": "Identify and replace all insecure http:// URLs with secure https:// links across the web frontend.",
+      "fixtures": [],
+      "assertions": [
+        {
+          "id": "assert-https-enforced",
+          "type": "regex_match",
+          "target": "https://",
+          "description": "Links and resource URLs are upgraded to secure HTTPS."
+        }
+      ]
+    }
+  ]
+}
