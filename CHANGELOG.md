@@ -9,6 +9,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+---
+
+## [1.7.0] - 2026-12-07
+
 ### Added
 - **Web Quality, Core Web Vitals & Accessibility Audit Skill (`web-quality-audit`):** Migrated and hardened into the `arch-quality` track. Comprehensive quality reviews combining live browser evidence with static source inspection across Performance (LCP, INP, CLS), Accessibility (WCAG 2.1 AA), Technical SEO, Best Practices, and Agentic Browsing. Includes deterministic Python 3 CLI auditor (`audit_web_quality.py`), cross-platform Node.js analyzer (`analyze.mjs`), deep technical reference checklist (`references/audit-checklist.md`), and 28-agent transpiler support.
 - **PostgreSQL Semantic & Hybrid Search Skill (`postgres-semantic-search`):** Migrated and hardened into the `ai-engineering` track. Features end-to-end design, tuning, and debugging of semantic and hybrid retrieval systems with `pgvector` (HNSW/IVFFlat), full-text search, trigram matching, ParadeDB BM25 (`pg_search`), and cross-encoder reranking. Includes 7 battle-tested SQL building blocks (`scripts/*.sql`), 5 deep reference guides (`references/*.md`), deterministic CLI AST/SQL auditor (`audit_postgres_search.py`), and 28-agent transpiler support.

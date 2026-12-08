@@ -1,6 +1,6 @@
 # AGENTS.md — SkillOps Engineering Guide
 
-> **SkillOps (`skillops-cli`, `v1.6.0`):** Node.js 20+ / TypeScript 28-IDE Transpiler Engine (`src/`) + Hybrid Executable Skills & Context-Isolated Subagents (`catalog/`).
+> **SkillOps (`skillops-cli`, `v1.7.0`):** Node.js 20+ / TypeScript 28-IDE Transpiler Engine (`src/`) + Hybrid Executable Skills & Context-Isolated Subagents (`catalog/`).
 
 ## 1. Progressive-Disclosure Map (Read Only What Your Task Touches)
 

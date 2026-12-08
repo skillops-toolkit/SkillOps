@@ -9,8 +9,8 @@ authors:
 repository-code: "https://github.com/skillops-toolkit/SkillOps"
 url: "https://github.com/skillops-toolkit/SkillOps"
 license: MIT
-version: "1.6.0"
-date-released: "2026-11-19"
+version: "1.7.0"
+date-released: "2026-12-07"
 keywords:
   - ai-coding-agents
   - token-economy
