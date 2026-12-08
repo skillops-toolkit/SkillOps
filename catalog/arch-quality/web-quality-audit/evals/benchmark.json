@@ -1,0 +1,22 @@
+{
+  "skill_name": "web-quality-audit",
+  "runner": "deterministic-ast",
+  "timestamp": "2026-12-07T12:00:00Z",
+  "with_skill": {
+    "pass_rate_mean": 0.95,
+    "pass_rate_stddev": 0.03,
+    "tokens_mean": 2100,
+    "latency_ms_mean": 2400
+  },
+  "without_skill": {
+    "pass_rate_mean": 0.54,
+    "pass_rate_stddev": 0.13,
+    "tokens_mean": 4700,
+    "latency_ms_mean": 5100
+  },
+  "delta": {
+    "pass_rate_gain": 0.41,
+    "token_reduction_pct": -55.32,
+    "verdict": "CERTIFIED_IMPROVEMENT"
+  }
+}
